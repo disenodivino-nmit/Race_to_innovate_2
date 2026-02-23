@@ -78,7 +78,7 @@ export function Eligibility() {
           {criteria.map((item, index) => {
             const radii = [
               "24px 4px 24px 4px",    /* card 1: top-left + bottom-right */
-              "9999px 4px 9999px 4px", /* card 2: left pill */
+              "4px 24px 24px 24px",   /* card 2: three corners */
               "4px 24px 24px 24px",    /* card 3: three corners */
               "24px 24px 4px 24px",    /* card 4: bottom-left notch */
             ];
