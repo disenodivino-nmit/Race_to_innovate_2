@@ -1,6 +1,7 @@
 "use client";
 
 import { Target, Lightbulb, Repeat, CheckSquare, Star, Grid } from "lucide-react";
+import { FadeIn } from "@/components/animations/fade-in";
 
 const criteria = [
   {

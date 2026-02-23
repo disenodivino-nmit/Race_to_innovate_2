@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FadeIn } from "@/components/animations/fade-in";
 
 /* ── Neobrutalist Design SVGs ── */
 function PaletteCard() {
@@ -122,62 +123,89 @@ export function Hero() {
           <div className="flex flex-col items-center justify-evenly h-full py-4">
 
             {/* Logo */}
-            <div className="animate-bounce-in w-full flex justify-center">
-              <Image
-                src="/logo.png"
-                alt="Race to Innovate 2.0"
-                width={680}
-                height={270}
-                className="w-full object-contain drop-shadow-2xl"
-                style={{ maxWidth: "100%", maxHeight: "230px" }}
-                priority
-              />
-            </div>
+            <FadeIn delay={0.1} className="w-full">
+              <div className="animate-bounce-in w-full flex justify-center">
+                <Image
+                  src="/logo.png"
+                  alt="Race to Innovate 2.0"
+                  width={680}
+                  height={270}
+                  className="w-full object-contain drop-shadow-2xl"
+                  style={{ maxWidth: "100%", maxHeight: "230px" }}
+                  priority
+                />
+              </div>
+            </FadeIn>
 
             {/* Subtitle */}
-            <p
-              className="text-base md:text-lg font-bold text-[#0A0A0A] text-center"
-              style={{ fontFamily: "'Space Grotesk', sans-serif", lineHeight: 1.5 }}
-            >
-              Design. Brand. Present.{" "}
-              <span className="text-white px-1.5 py-0.5" style={{ background: "#FF6600", border: "2px solid #0A0A0A" }}>
-                The ultimate branding challenge
-              </span>{" "}
-              for creative minds.
-            </p>
+            <FadeIn delay={0.2}>
+              <p
+                className="text-base md:text-lg font-bold text-[#0A0A0A] text-center"
+                style={{ fontFamily: "'Space Grotesk', sans-serif", lineHeight: 1.5 }}
+              >
+                Design. Brand. Present.{" "}
+                <span className="text-white px-1.5 py-0.5" style={{ background: "#FF6600", border: "2px solid #0A0A0A" }}>
+                  The ultimate branding challenge
+                </span>{" "}
+                for creative minds.
+              </p>
+            </FadeIn>
 
             {/* Theme badge */}
-            <div
-              className="shape-left w-full flex items-center justify-center gap-2 px-4 py-2 font-bold uppercase tracking-widest"
-              style={{ background: "#0A0A0A", color: "#FFE500", border: "2px solid #0A0A0A", fontFamily: "'Inter', sans-serif", fontSize: "0.75rem" }}
-            >
-              <span>🎨</span>
-              <span>Theme: Brandkit Development</span>
-              <span>🎨</span>
-            </div>
+            <FadeIn delay={0.3} className="w-full">
+              <div
+                className="shape-left w-full flex items-center justify-center gap-2 px-4 py-2 font-bold uppercase tracking-widest"
+                style={{ background: "#0A0A0A", color: "#FFE500", border: "2px solid #0A0A0A", fontFamily: "'Inter', sans-serif", fontSize: "0.75rem" }}
+              >
+                <span>🎨</span>
+                <span>Theme: Brandkit Development</span>
+                <span>🎨</span>
+              </div>
+            </FadeIn>
+
+            {/* Register Button */}
+            <FadeIn delay={0.4}>
+              <a
+                href="https://unstop.com/competitions/race-to-innovate-20-nitte-meenakshi-institute-of-technology-bangalore-karnataka-1640606"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-8 py-4 text-xl font-black uppercase tracking-widest transition-transform hover:-translate-y-1"
+                style={{
+                  background: "#FF6600",
+                  color: "#fff",
+                  border: "3px solid #0A0A0A",
+                  boxShadow: "6px 6px 0 #0A0A0A",
+                  fontFamily: "'Space Grotesk', sans-serif",
+                }}
+              >
+                Register Now
+              </a>
+            </FadeIn>
 
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-3 w-full">
-              {[
-                { value: "1–4",     label: "Members per team", shape: "shape-diag-1", shadow: "#FFE500", i: 0 },
-                { value: "₹10K",   label: "Total prize pool",  shape: "shape-pill",   shadow: "#0A0A0A", i: 1 },
-                { value: "OFFLINE", label: "On-campus event",  shape: "shape-diag-2", shadow: "#FF6600", i: 2 },
-              ].map((stat) => (
-                <div
-                  key={stat.i}
-                  className={`${stat.shape} text-center py-2.5 px-2`}
-                  style={{
-                    background: stat.i === 1 ? "#FF6600" : "#0A0A0A",
-                    border: "2.5px solid #0A0A0A",
-                    boxShadow: `3px 3px 0 ${stat.shadow}`,
-                    color: stat.i === 1 ? "#fff" : "#FFE500",
-                  }}
-                >
-                  <div className="text-2xl font-black" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{stat.value}</div>
-                  <div className="text-[0.6rem] font-bold uppercase tracking-wide mt-0.5" style={{ color: stat.i === 1 ? "rgba(255,255,255,0.85)" : "rgba(255,229,0,0.75)", fontFamily: "'Inter', sans-serif" }}>{stat.label}</div>
-                </div>
-              ))}
-            </div>
+            <FadeIn delay={0.5} className="w-full">
+              <div className="grid grid-cols-3 gap-3 w-full">
+                {[
+                  { value: "1–4",     label: "Members per team", shape: "shape-diag-1", shadow: "#FFE500", i: 0 },
+                  { value: "₹10K",   label: "Total prize pool",  shape: "shape-pill",   shadow: "#0A0A0A", i: 1 },
+                  { value: "OFFLINE", label: "On-campus event",  shape: "shape-diag-2", shadow: "#FF6600", i: 2 },
+                ].map((stat) => (
+                  <div
+                    key={stat.i}
+                    className={`${stat.shape} text-center py-2.5 px-2`}
+                    style={{
+                      background: stat.i === 1 ? "#FF6600" : "#0A0A0A",
+                      border: "2.5px solid #0A0A0A",
+                      boxShadow: `3px 3px 0 ${stat.shadow}`,
+                      color: stat.i === 1 ? "#fff" : "#FFE500",
+                    }}
+                  >
+                    <div className="text-2xl font-black" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{stat.value}</div>
+                    <div className="text-[0.6rem] font-bold uppercase tracking-wide mt-0.5" style={{ color: stat.i === 1 ? "rgba(255,255,255,0.85)" : "rgba(255,229,0,0.75)", fontFamily: "'Inter', sans-serif" }}>{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
 
           </div>
 
