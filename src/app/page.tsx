@@ -61,11 +61,11 @@ export default function Home() {
               </div>
               <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: '1.5rem' }}>×</span>
               <Image
-                src="/logo.png"
-                alt="Race to Innovate 2.0"
+                src="/Geekmayhem.svg"
+                alt="Geekmayhem"
                 width={140}
                 height={56}
-                className="h-12 w-auto"
+                className="h-14 w-auto"
               />
             </div>
 
